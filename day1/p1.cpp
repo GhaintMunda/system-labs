@@ -1,0 +1,20 @@
+#include <iostream>
+using namespace std;
+#include <unistd.h>
+
+int main() {
+    cout << "hello, I am " << getpid() << endl;   // getpid() = my process id
+
+    int rc = fork();   // from here on, TWO processes run this code
+
+    if (rc < 0) {
+        cout << "fork failed" << endl;
+    } else if (rc == 0) {
+        // only the CHILD gets 0
+        cout << "I am the child, pid " << getpid() << endl;
+    } else {
+        // only the PARENT gets the child's id
+        cout << "I am the parent of " << rc << ", my pid " << getpid() << endl;
+    }
+    return 0;
+}
